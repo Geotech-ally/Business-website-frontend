@@ -1,262 +1,66 @@
-# Geoffrey Akoo Portfolio - Backend API
+# Nexacare Business Website Frontend
 
-A professional Flask-based REST API for Geoffrey Akoo's portfolio website with project management, blog, contact handling, and authentication.
+A static HTML/CSS frontend website for Nexacare. The site is built with plain HTML, CSS, and optional client-side JavaScript. No backend or server-side framework is required to run this project.
 
-## Features
+## Entry Point
 
-- **Project Management** - Create, read, update projects with categories and technologies
-- **Blog System** - Full blog CMS with automatic reading time calculation
-- **Contact Form** - Contact submissions with email notifications and auto-replies
-- **Newsletter** - Email subscription management
-- **Admin Dashboard** - Authenticated admin routes for content management
-- **File Upload** - Secure file upload with type validation
-- **Database** - SQLAlchemy ORM with SQLite (development) or PostgreSQL (production)
-- **Security** - JWT authentication, password hashing with bcrypt, input validation
-- **Email** - Email notifications via Flask-Mail (Gmail, SendGrid, etc.)
-- **CORS** - Cross-origin resource sharing for frontend integration
+- `src/index.html`
 
-## Requirements
+Open this file in your browser to view the site.
 
-- Python 3.8+
-- pip (Python package manager)
+## Project Structure
 
-## Installation
+- `src/`
+  - `index.html` — main entry point
+  - `about.html`, `blogs.html`, `contact.html`, `projects.html`, `services.html` — site pages
+  - `assets/` — icons, images, and static frontend assets
+- `public/` — utility files for deployment or placeholders
+- `docs/` — project documentation and references
+- `netlify.toml` — static site deployment configuration
 
-### 1. Clone/Download the Project
+## Preview Locally
 
-```bash
-cd "C:\Users\sudo\Documents\business website"
-```
+Open `src/index.html` directly in your browser, or use a simple local server for the best experience.
 
-### 2. Install Dependencies
+### Option 1: Open directly
 
-**Option A: Using requirements.txt (Recommended)**
+- Double-click `src/index.html` or use your browser's "Open File" feature.
+
+### Option 2: Use a local static server
+
+From the project root, run one of these commands:
 
 ```bash
-pip install -r requirements.txt
+# Python 3
+python -m http.server 8000
 ```
 
-**Option B: Individual Installation**
+Then open:
 
-```bash
-pip install Flask==2.3.3
-pip install Flask-SQLAlchemy==3.0.5
-pip install Flask-Bcrypt==1.0.1
-pip install Flask-Mail==0.9.1
-pip install Flask-CORS==4.0.0
-pip install python-dotenv==1.0.0
-pip install PyJWT==2.8.1
-pip install Werkzeug==2.3.7
+```text
+http://localhost:8000/src/index.html
 ```
 
-### 3. Environment Configuration
+### Option 3: Use VS Code Live Server
 
-Copy `.env.example` to `.env` and update with your settings:
+If you have the Live Server extension installed, open the `src` folder and launch Live Server on `src/index.html`.
 
-```bash
-copy .env.example .env
-```
+## Deployment
 
-**Edit `.env` file:**
+This repository is ready for static hosting on platforms like Netlify, Vercel, GitHub Pages, or any static web host.
 
-```env
-FLASK_ENV=development
-SECRET_KEY=your-secret-key-here
-DATABASE_URL=sqlite:///portfolio.db
-MAIL_USERNAME=your-email@gmail.com
-MAIL_PASSWORD=your-app-password
-DEFAULT_ADMIN_PASSWORD=change-this-password
-```
+- Ensure the site is served from the `src` folder or configure your host to use `src/index.html` as the entry point.
+- No build step is required.
 
-### 4. Initialize Database
+## Notes
 
-The database is automatically created on first run. Default admin user is created with credentials from `.env`:
+- The site is intended as a static frontend website.
+- All routing in this project is based on static HTML pages.
+- Use asset paths relative to the `src` folder when editing pages.
 
-- Username: `admin` (or `DEFAULT_ADMIN_USERNAME`)
-- Password: `admin123` (or `DEFAULT_ADMIN_PASSWORD`)
+## Contact
 
-## Running the Application
-
-### Option 1: Using PowerShell Script (Windows)
-
-```powershell
-.\run.ps1
-```
-
-### Option 2: Using Batch Script (Windows)
-
-```cmd
-run.bat
-```
-
-### Option 3: Manual Execution
-
-```bash
-python app.py
-```
-
-The API will start on `http://localhost:5000`
-
-## API Documentation
-
-### Health & Status
-
-- `GET /` - API info and version
-- `GET /health` - Database health check
-- `GET /api/v1/stats` - Portfolio statistics
-
-### Contact Management
-
-- `POST /api/v1/contact` - Submit contact form
-- `GET /api/v1/admin/contacts` (Protected) - Get all contact messages
-- `PUT /api/v1/admin/contacts/<id>` (Protected) - Update contact status
-- `DELETE /api/v1/admin/contacts/<id>` (Protected) - Delete contact
-
-### Projects
-
-- `GET /api/v1/projects` - Get published projects (paginated)
-- `GET /api/v1/projects/<slug>` - Get single project
-- `POST /api/v1/admin/projects` (Protected) - Create project
-- `PUT /api/v1/admin/projects/<id>` (Protected) - Update project
-
-### Blog
-
-- `GET /api/v1/blog/posts` - Get published posts (paginated)
-- `GET /api/v1/blog/posts/<slug>` - Get single post
-- `POST /api/v1/admin/blog/posts` (Protected) - Create blog post
-- `PUT /api/v1/admin/blog/posts/<id>` (Protected) - Update blog post
-- `POST /api/v1/blog/subscribe` - Subscribe to newsletter
-
-### File Upload
-
-- `POST /api/v1/upload` - Upload file (returns URL)
-
-### Authentication
-
-- `POST /api/v1/auth/login` - Login and get JWT token
-- `GET /api/v1/admin/users` (Protected) - Get all users
-
-## Protected Routes
-
-Protected routes require JWT authentication. Include token in request header:
-
-```
-Authorization: Bearer <your-jwt-token>
-```
-
-Example using curl:
-
-```bash
-curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." \
-     http://localhost:5000/api/v1/admin/contacts
-```
-
-## Environment Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| FLASK_ENV | development | Flask environment |
-| SECRET_KEY | dev-secret-key | JWT signing key |
-| DATABASE_URL | sqlite:///portfolio.db | Database connection |
-| MAIL_SERVER | smtp.gmail.com | Email server |
-| MAIL_PORT | 587 | Email server port |
-| MAIL_USERNAME | - | Email account username |
-| MAIL_PASSWORD | - | Email account password |
-| MAIL_DEFAULT_SENDER | noreply@geoffreyakoo.com | Sender email |
-| DEFAULT_ADMIN_USERNAME | admin | Initial admin username |
-| DEFAULT_ADMIN_EMAIL | admin@geoffreyakoo.com | Initial admin email |
-| DEFAULT_ADMIN_PASSWORD | admin123 | Initial admin password |
-| PORT | 5000 | Server port |
-| CORS_ORIGINS | localhost, geoffreyakoo.com | Allowed origins |
-
-## Email Configuration
-
-### Using Gmail
-
-1. Enable 2-factor authentication on your Google account
-2. Create an App Password at https://myaccount.google.com/apppasswords
-3. Add to `.env`:
-
-```env
-MAIL_SERVER=smtp.gmail.com
-MAIL_PORT=587
-MAIL_USERNAME=your-email@gmail.com
-MAIL_PASSWORD=your-app-password
-```
-
-### Using SendGrid
-
-```env
-MAIL_SERVER=smtp.sendgrid.net
-MAIL_PORT=587
-MAIL_USERNAME=apikey
-MAIL_PASSWORD=your-sendgrid-api-key
-```
-
-## Database Models
-
-### ContactMessage
-- id, name, email, phone, service, message, status, ip_address, user_agent
-- Timestamps: created_at, updated_at
-
-### Project
-- id, title, slug, description, full_description, category, technologies
-- featured_image, live_url, github_url, client, completion_date
-- status, featured, views
-- Relations: images (ProjectImage)
-
-### ProjectImage
-- id, project_id, image_url, caption, is_primary, order
-
-### BlogPost
-- id, title, slug, excerpt, content, featured_image, category, tags
-- author, status, featured, views, reading_time
-- Timestamps: created_at, updated_at
-
-### Subscriber
-- id, email, name, active, subscribed_at
-
-### User
-- id, username, email, password_hash, role, active, last_login
-
-## Logging
-
-Logs are written to `portfolio.log` and console output. Log level is INFO by default.
-
-## Static Files
-
-Uploaded files are stored in `static/uploads/` with secure filenames and timestamp prefixes.
-
-## Troubleshooting
-
-### ModuleNotFoundError
-
-```bash
-pip install -r requirements.txt
-```
-
-### Database Lock Error
-
-Delete `portfolio.db` and restart:
-
-```bash
-rm portfolio.db
-python app.py
-```
-
-### Port Already in Use
-
-Change PORT in `.env`:
-
-```env
-PORT=5001
-```
-
-### Email Not Sending
-
-- Verify `.env` credentials
-- Check logs in `portfolio.log`
-- Ensure less secure app access is enabled (if using Gmail)
+For changes or updates, edit the HTML and CSS files in `src/` and refresh the browser to preview.
 
 ## Production Deployment
 
