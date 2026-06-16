@@ -1,104 +1,79 @@
-# Nexacare Business Website Frontend
+# Nexacare Static Frontend Website
 
-A static HTML/CSS frontend website for Nexacare. The site is built with plain HTML, CSS, and optional client-side JavaScript. No backend or server-side framework is required to run this project.
+A clean static frontend website built with HTML, CSS, and JavaScript. The website entry files live inside the `/src` directory.
+
+## Overview
+
+This repository contains a static business website for Nexacare. The project is designed for client-side rendering only and does not require Flask, Python, or any backend installation.
 
 ## Entry Point
 
 - `src/index.html`
 
-Open this file in your browser to view the site.
+Open this file directly in the browser or serve it from `/src` using a static host.
 
 ## Project Structure
 
 - `src/`
-  - `index.html` — main entry point
-  - `about.html`, `blogs.html`, `contact.html`, `projects.html`, `services.html` — site pages
-  - `assets/` — icons, images, and static frontend assets
-- `public/` — utility files for deployment or placeholders
-- `docs/` — project documentation and references
-- `netlify.toml` — static site deployment configuration
+  - `index.html` — main landing page
+  - `about.html`, `blogs.html`, `contact.html`, `projects.html`, `services.html` — additional content pages
+  - `assets/` — images, icons, and supporting frontend files
+- `public/` — deployment utilities or placeholders
+- `docs/` — additional documentation and reference material
+- `netlify.toml` — static hosting configuration for Netlify
 
-## Preview Locally
-
-Open `src/index.html` directly in your browser, or use a simple local server for the best experience.
+## Local Preview
 
 ### Option 1: Open directly
 
-- Double-click `src/index.html` or use your browser's "Open File" feature.
+- Open `src/index.html` in your browser.
 
-### Option 2: Use a local static server
+### Option 2: Static server
 
-From the project root, run one of these commands:
+From the project root, run a simple server and point it to the `src` folder.
 
 ```bash
-# Python 3
+# From repository root
 python -m http.server 8000
 ```
 
-Then open:
+Then visit:
 
 ```text
 http://localhost:8000/src/index.html
 ```
 
-### Option 3: Use VS Code Live Server
+### Option 3: VS Code Live Server
 
-If you have the Live Server extension installed, open the `src` folder and launch Live Server on `src/index.html`.
+- Open the `src` folder in VS Code
+- Launch Live Server on `src/index.html`
 
 ## Deployment
 
-This repository is ready for static hosting on platforms like Netlify, Vercel, GitHub Pages, or any static web host.
+This site is ready for static hosting.
 
-- Ensure the site is served from the `src` folder or configure your host to use `src/index.html` as the entry point.
-- No build step is required.
+Recommended hosts:
+
+- Netlify
+- Vercel
+- GitHub Pages
+- Any static file hosting provider
+
+When deploying, make sure the host is configured to serve `src/index.html` as the site entry point.
+
+## Editing Content
+
+- Update HTML structure in `src/*.html`
+- Update styles in linked CSS files inside `src/`
+- Update visuals and icons inside `src/assets/`
+- Use relative asset paths from the `src` directory
 
 ## Notes
 
-- The site is intended as a static frontend website.
-- All routing in this project is based on static HTML pages.
-- Use asset paths relative to the `src` folder when editing pages.
-
-## Contact
-
-For changes or updates, edit the HTML and CSS files in `src/` and refresh the browser to preview.
-
-## Production Deployment
-
-For production:
-
-1. Set `FLASK_ENV=production`
-2. Use strong `SECRET_KEY` (generate with `python -c "import os; print(os.urandom(24).hex())"`)
-3. Switch to PostgreSQL: `DATABASE_URL=postgresql://...`
-4. Use gunicorn: `pip install gunicorn && gunicorn app:app`
-5. Set up SSL/TLS with nginx or Apache
-6. Configure proper email credentials
-7. Update CORS_ORIGINS with production domain
-8. Keep `.env` secure (never commit to git)
-
-## Development
-
-### Creating Migrations
-
-If using Alembic for database migrations:
-
-```bash
-pip install Flask-Migrate
-flask db init
-flask db migrate -m "description"
-flask db upgrade
-```
-
-### Running Tests
-
-```bash
-pip install pytest pytest-flask
-pytest
-```
-
-## Support
-
-For issues or feature requests, contact Geoffrey Akoo or check the GitHub repository.
+- The site is purely frontend and static.
+- No backend dependencies are required.
+- All page routing is based on static HTML pages.
 
 ## License
 
-© 2024 Geoffrey Akoo. All rights reserved.
+Use this project as the basis for Nexacare website updates and deployment.
